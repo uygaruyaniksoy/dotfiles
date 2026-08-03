@@ -4,6 +4,7 @@
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
+export PATH="/usr/local/bin:$PATH"
 
 ## Options section
 setopt extendedglob                                             # Extended globbing. Allows using regular expressions with *
@@ -128,3 +129,11 @@ fi
 # theme
 # To customize prompt, run `p10k configure` or edit ~/.config/zsh/.p10k.zsh.
 [[ ! -f $ZDOTDIR/.p10k.zsh ]] || source $ZDOTDIR/.p10k.zsh
+
+export DENO_INSTALL="/Users/uygaruyaniksoy/.deno"
+export PATH="$DENO_INSTALL/bin:$PATH"
+
+. "$HOME/.local/bin/env"
+
+# Quick alias for Claude Code with permissions bypassed
+alias c='claude --dangerously-skip-permissions'
