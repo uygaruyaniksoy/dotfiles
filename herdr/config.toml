@@ -1,0 +1,111 @@
+# ~/.config/herdr/config.toml
+# Starter config tuned by Claude — 2026-07-04
+# Priorities: privacy (no phone-home), desktop alerts for agent state, tmux-familiar keys.
+
+onboarding = false
+
+# --- Privacy: keep herdr fully offline. Both of these otherwise GET herdr.dev
+#     in the background on startup. Flip to true only if you want auto update /
+#     agent-detection manifest refreshes.
+[update]
+channel = "stable"
+version_check = false
+manifest_check = false
+
+# --- Terminal defaults
+[terminal]
+default_shell = "zsh"
+shell_mode = "auto"
+new_cwd = "follow"        # new panes open in the focused pane's directory
+
+# --- Keys: tmux-style ctrl+b prefix so your muscle memory transfers
+[keys]
+prefix = "ctrl+b"
+new_tab = "prefix+c"
+new_workspace = "prefix+shift+n"   # plain empty workspace; ctrl+b n now auto-launches claude (see keys.command below)
+next_tab = "prefix+tab"
+previous_tab = "prefix+p"
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+split_vertical = "prefix+v"
+split_horizontal = "prefix+minus"
+close_pane = "prefix+x"
+zoom = "prefix+z"
+toggle_sidebar = "prefix+b"
+workspace_picker = "prefix+w"
+detach = "prefix+q"
+copy_mode = "prefix+["
+resize_mode = "prefix+r"
+
+# ctrl+b 1..9 focuses the Nth agent in the Agents panel's priority order
+# (working agents first, then recently finished — see agent_panel_sort below),
+# NOT workspace/tab order. Tab-switching stays on shift.
+focus_agent = "prefix+1..9"
+switch_tab = "prefix+shift+1..9"
+
+# ctrl+b n: create a new workspace AND auto-launch claude in it.
+# herdr has no built-in "run app on workspace create", so this wraps
+# `workspace create` + `pane run claude`. Plain empty workspace is now ctrl+b shift+n.
+[[keys.command]]
+key = "prefix+n"
+type = "shell"
+command = "~/.config/herdr/new-workspace-claude.sh"
+description = "new workspace + claude"
+
+# ctrl+b alt+t: sync current pane's agent/tab/workspace name from opencode/claude session title
+[[keys.command]]
+key = "prefix+alt+t"
+type = "shell"
+command = "~/.config/herdr/claude-herdr-title.sh"
+description = "sync herdr title from agent session"
+
+# Handy: run lazygit in a new pane with ctrl+b then alt+g (edit/remove if unused)
+[[keys.command]]
+key = "prefix+alt+g"
+type = "pane"
+command = "lazygit"
+description = "run lazygit"
+
+# --- Theme: catppuccin, follows macOS light/dark
+[theme]
+name = "catppuccin"
+auto_switch = true
+light_name = "catppuccin-latte"
+dark_name = "catppuccin"
+
+# --- UI
+[ui]
+sidebar_width = 50
+agent_panel_sort = "priority"
+mouse_capture = true
+confirm_close = true
+prompt_new_tab_name = true
+pane_borders = true
+show_agent_labels_on_pane_borders = true   # auto-show detected agent + live state (working/blocked/idle) on pane borders
+
+# --- Desktop notifications when an agent changes state (blocked / needs you / done),
+#     even when herdr isn't the focused window. This is the killer feature for
+#     running Claude Code / agents in the background.
+[ui.toast]
+delivery = "system"
+delay_seconds = 1
+
+[ui.toast.clipboard]
+enabled = true
+
+# Sound off by default (desktop toasts cover it); flip to true if you want audio.
+[ui.sound]
+enabled = false
+
+[ui.sound.agents]
+claude = "on"
+droid = "off"
+
+# --- Resume agent panes into their native sessions after a herdr restart
+[session]
+resume_agents_on_restore = true
+
+[advanced]
+scrollback_limit_bytes = 10485760   # 10 MB per pane
